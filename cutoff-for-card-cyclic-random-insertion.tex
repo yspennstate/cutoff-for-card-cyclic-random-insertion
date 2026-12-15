@@ -1,0 +1,705 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Cutoff for card-cyclic random insertion}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The card-cyclic insertion shuffle removes the cards one at a time, in
+the cyclic order of their labels, and reinserts each into a uniform
+slot. We prove that it has total-variation cutoff at time
+\(n\log n/(2a)\), where \(-a+ib\) solves \(e^{-z}=1-z\) with
+\(2\pi<b<5\pi/2\). The upper bound has an additive error of order
+\(n\log\log n\). In the proof a uniform extension of a random word
+represents the deck law, and the surviving positions of this word
+follow disjoint paths of update times. Exchanging two terminal
+assignments gives a determinant of renewal probabilities that avoid a
+set of forbidden times. A bound on these determinants controls the
+distribution of the entire assignment by a variance inequality on
+permutations.
+\end{abstract}
+
+\section{Statement}
+
+At step \(h\ge1\) remove label \(1+((h-1)\bmod n)\) and reinsert
+it into one of the \(n\) slots, chosen independently and uniformly.
+We call this an update of that label. A sweep consists of \(n\)
+consecutive updates. Write \(u_n\) for the uniform law on decks of
+the labels \([n]=\{1,\ldots,n\}\). Each update preserves \(u_n\) by
+conditioning on the order of the other labels. Let \(d_n(t)\) be the
+maximum over starting decks of the total-variation distance from
+\(u_n\) after \(t\) steps, with
+\(\|p-q\|_{\TV}=\tfrac12\sum_x |p(x)-q(x)|\). This distance is
+nonincreasing in time. All logarithms are natural.
+
+Levin and Peres \cite[Chapter 26, Question 6(c)]{LP} ask whether
+this chain has cutoff. Morris, Ning and Peres \cite{MNP} prove
+mixing in order \(n\log n\), with the lower bound \(c\,n\log n\) for
+every \(c<1/(2+2a)\approx0.162\), which follows one card. Pinsky
+studies the deck after a single sweep \cite{Pinsky}, and Jonasson
+studies a variant in which the cards are relabeled after each sweep
+\cite{Jonasson}. For the random-to-random shuffle, where the removed
+card is also chosen at random, Bernstein and Nestoridi prove cutoff at
+\(\frac34 n\log n-\frac14 n\log\log n\) \cite{BN}. Shmalo
+\cite{Shmalo} raises the lower constant for the card-cyclic shuffle
+to \(1/(2a)\approx0.239\) with an eigenfunction on the relative order
+of pairs of cards, which decays more slowly than the one-card mode used in \cite{MNP}.
+Section~\ref{lower} includes that lower bound for completeness.
+We prove that \(1/(2a)\) is the cutoff constant.
+
+\begin{theorem}\label{main}
+Let \(\zeta=-a+ib\) be the root of \(e^{-\zeta}=1-\zeta\)
+with \(2\pi<b<5\pi/2\), and put \(t_n=n\log n/(2a)\).
+For an absolute constant \(C_*\),
+\[
+ \lim_{n\to\infty}d_n(\lceil t_n+C_* n\log\log n\rceil)=0,
+ \qquad
+ \lim_{w\to\infty}\liminf_{n\to\infty}
+ d_n(\lfloor t_n-wn\rfloor)=1.
+\]
+Consequently for every fixed \(0<\varepsilon<1\) the first time
+\(t_{\rm mix}^{(n)}(\varepsilon)\) with \(d_n(t)\le\varepsilon\)
+is asymptotic to \(t_n\).
+\end{theorem}
+
+In words, a large multiple of \(n\) steps before \(t_n\) some deck is
+still far from uniform, and \(C_*n\log\log n\) steps after \(t_n\)
+every deck is close to uniform. The window is thus at most of order
+\(n\log\log n\); whether it can be reduced to order \(n\) is left
+open here.
+
+For the upper bound, Section~\ref{paths} writes the deck law as a
+mixture over random words and follows the positions of the word as
+disjoint paths in time. It then compares two possible assignments of
+final labels to surviving positions. All other paths become forbidden
+times for the two paths. Section~\ref{renewalsec} shows that the
+difference of the two weights is a signed quantity that decays at the
+first nonconstant renewal rate, and that a separate positive bound on
+their sum permits conditioning on the other paths. In
+Section~\ref{full}, squared Hellinger distance adds these comparisons
+at a cost linear in the number of positions.
+
+Below, positive constants \(c,C\) can change between occurrences.
+All asymptotic estimates in the upper bound are uniform in the
+initial deck.
+
+\section{Words and time paths}\label{paths}
+
+This section replaces the deck by a word, a sequence of distinct
+labels, and then describes the evolution of the word by paths in
+time. At the end the only randomness left is the order in which the
+surviving positions receive their final labels.
+
+For a word \(w\) of distinct labels let \(\Lambda(w)\) be uniform
+on decks inducing that word on its labels. The word evolves as
+follows. Begin with the entire initial deck as a word. At each step
+let \(i\) be the scheduled label. When \(i\) is missing from the
+word, leave the word unchanged. Otherwise draw a uniform label \(J\)
+from \([n]\). If \(J\) is present, delete \(i\). If \(J\) is absent,
+rename \(i\) as \(J\) in its current word position. The deck is then
+a uniform extension of the word:
+
+\begin{lemma}\label{mixture}
+For the resulting word \(W_t\), the shuffle law is \(\E\Lambda(W_t)\).
+\end{lemma}
+\begin{proof}
+It suffices to verify one update from \(\Lambda(w)\). An absent
+label has a uniform conditional slot, so its update preserves
+\(\Lambda(w)\). For a present label \(i\), put \(m=|w|\). An output
+deck must induce the word with \(i\) deleted. After removing \(i\)
+from this deck, let \(d\) be the number of outside labels in the gap
+prescribed for \(i\) by \(w\), allowing the two end gaps. There are
+\(d+1\) possible inputs, each of mass \(m!/n!\), and each reaches the
+output with probability \(1/n\). In the word mixture, deletion
+contributes \((m/n)(m-1)!/n!\), and each of the \(d\) possible
+renamings contributes \(m!/(n\,n!)\). These masses agree, including
+when the shortened word is empty.
+\end{proof}
+
+Fix an integer \(B\) sufficiently large, independent of \(n\).
+After \(B\) sweeps, number the next \(T=sn\) steps from 1, where
+\(s\asymp\log n\). Each position in \(W_{Bn}\) is a particle,
+identified throughout by its original position in this word. Its
+deadline is the next visit to its current label. Initial deadlines
+lie in \([n]\). At a deadline \(h\) with \(m\) particles alive,
+the particle dies with probability \(m/n\), or it jumps to a new
+deadline \(h+d\) with probability \(1/n\) for each free time
+\(h+d\), \(1\le d\le n-1\). Here a death is a deletion, a jump is a
+renaming, and a time is free if it is not the current deadline of
+another particle. Delay \(n\) would select the particle's
+own label and is excluded. The other particles' current deadlines
+belong to this interval and are all distinct. Indeed each is strictly
+after \(h\) and was set before \(h\) or was present initially. Each
+delay in \([n-1]\) corresponds to exactly one other label.
+
+The path of a particle is the increasing sequence of its deadlines,
+and these times are its vertices. Thus a history is a family of
+vertex-disjoint increasing paths of times, with jumps in \([n-1]\).
+A death ends a path at a time at most \(T\). A particle alive after
+step \(T\) is a survivor, and its path ends at the first deadline
+greater than \(T\). Conversely, any such family from
+the initial deadlines is admissible. A jump to a currently occupied
+time would share a vertex with its owner, even if the owner dies
+there. The probability of a history with \(J_0\) jumps is
+\begin{equation}\label{weight}
+ n^{-J_0}\prod_{h\text{ a death time}}\frac{m_h}{n},
+\end{equation}
+where \(m_h\) is the initial count less the number of earlier deaths.
+In particular the death factors depend only on the death times and
+the initial count.
+
+The paths are sparse in the later sweeps.
+
+\begin{lemma}\label{sparse}
+Write \(I_j=\{(j-1)n+1,\ldots,jn\}\) for \(1\le j\le s\).
+Except on an event of probability \(p_n=o(n^{-3})\), the number
+of vertices of all paths in \(I_j\) is at most \(100n/(B+j)\)
+simultaneously for all \(j\).
+\end{lemma}
+\begin{proof}
+We bound the length of the word after \(l\) sweeps, and then
+the number of visits in one sweep by a multiple of this length.
+First count sweeps from the full word. Starting a sweep with \(m\)
+particles, each of their initial labels is visited once at a fixed
+time and remains occupied up to that visit. Until the length falls
+below \(m/2\), each such visit deletes with probability at least
+\(m/(2n)\). Use independent uniforms at the scheduled steps to
+decide deletion, then choose a uniform free label on a nondeletion.
+Either the length falls below \(m/2\) or the deletions dominate the
+count of the \(m\) designated uniforms below \(m/(2n)\).
+The binomial lower-tail bound gives a decrease of at least
+\(m^2/(4n)\) except with probability at most \(e^{-m^2/(16n)}\).
+For \(K_l=\lceil4n/(l+4)\rceil\), while the length is above \(K_l\)
+each successful sweep increases its reciprocal by at least \(1/(4n)\)
+or ends at zero. Monotonicity and a union bound give
+\[
+ \Prob(|W_{ln}|>K_l)\le l\exp(-K_l^2/(16n)).
+\]
+
+At the start of \(I_j\), put \(l=B+j-1\). Given at most \(K_l\)
+particles, use fresh independent delays uniform on \([n]\) at successive
+visits, killing at delay \(n\) or an occupied target. Among the visits
+of one particle in this sweep, at most two draws can be at least
+\(n/2\), since two completed such jumps already span a sweep.
+If there are \(16K_l\) visits, at most \(2K_l\) of the first
+\(16K_l\) draws are this large. Pregenerate these draws even when
+fewer are used. The binomial lower tail bounds this probability by
+\(e^{-cK_l}\). For all large \(n\), \(16K_l\le100n/(B+j)\).
+Summing both error estimates over \(s=O(\log n)\) proves the claim.
+\end{proof}
+
+The final edge of a survivor is its last jump \((u,r)\), where
+\(u\le T<r\); its tail is \(u\) and its head is \(r\).
+Condition on the initial word at the new time origin, the set of
+survivors and the unordered set of their final edges. Every survivor has such an edge since
+\(T\ge n\). Call these data \(Z\). Both tails and heads are distinct
+within their respective lists. Each head \(r\) determines the final label
+\(1+((r-1)\bmod n)\). All heads are in \(\{T+1,\ldots,T+n-1\}\),
+so these labels are distinct. The bijection \(\sigma\) assigning these
+edges to the survivors determines their final word, since particles
+retain their relative order. A uniform bijection given \(Z\) gives a
+uniform order of this fixed label set, whose averaged extension is
+\(u_n\). Hence, denoting the conditional assignment law by \(p_Z\)
+and the uniform assignment law by \(U_Z\), Lemma~\ref{mixture} gives
+\begin{equation}\label{tv}
+ d_n((B+s)n)\le \max_{\text{initial decks}}\E\|p_Z-U_Z\|_{\TV}.
+\end{equation}
+
+We compare the assignment law with the uniform one through swaps of
+the final edges of two survivors.
+For the rest of the upper bound take \(s\ge4\).
+Fix two survivors and further reveal all paths other than
+these two, including the paths ending in deaths. Let \(F\subseteq[T]\)
+consist of the revealed vertices through \(T\); these are the
+forbidden times, and the other times are allowed. The two free starts
+are \(x,y\in[n]\), and the two remaining terminal tails are distinct
+\(u,v\in I_s\), all outside \(F\). We call \(u,v\) the targets.
+For \(i\le t\), let \(H_F(i,t)\)
+be the sum of weights of paths from \(i\) to \(t\) avoiding \(F\),
+with weight \(1/n\) per jump and weight one for a zero-length path
+at an allowed time. Write \(D_F(x,u;y,v)\) for the corresponding
+product-weight sum over vertex-disjoint pairs. By \eqref{weight}
+the two possible assignments have conditional weights proportional to
+\[
+ D=D_F(x,u;y,v),\qquad D'=D_F(x,v;y,u).
+\]
+Indeed the prescribed two last jumps cost \(n^{-2}\) in either case,
+their heads are free of all other paths, and the death factors agree.
+For any conditioning of positive probability \(D+D'>0\). We call
+\(|D-D'|/(D+D')\) the swap bias. There is the identity
+\begin{equation}\label{switch}
+ D-D'=H_F(x,u)H_F(y,v)-H_F(x,v)H_F(y,u).
+\end{equation}
+In the two products every intersecting pair cancels with its image
+under exchange of the suffixes at the first common vertex. This is a
+weight-preserving involution, even for an empty suffix. Recording the
+last edges in \(Z\) puts the targets in the last sweep with no
+further restriction on their incoming jumps.
+
+\section{A renewal estimate}\label{renewalsec}
+
+This section bounds the swap bias. Lemma~\ref{renewal} expands the
+weight of a single path with no forbidden times. Lemma~\ref{holes}
+uses it, when the forbidden times are sparse, to bound single path
+weights from below and the determinant in \eqref{switch} from above.
+Lemma~\ref{bias} combines the two bounds.
+
+Write \(h(d)=H_\varnothing(1,1+d)\) on the unrestricted time graph.
+Its generating function and jump polynomial are
+\[
+ \sum_{d\ge0}h(d)z^d=\frac1{1-A_n(z)},\qquad
+ A_n(z)=\frac1n\sum_{l=1}^{n-1}z^l .
+\]
+\begin{lemma}\label{renewal}
+There is a positive root \(\rho_n>1\) of \(A_n(\rho_n)=1\)
+with \(\log\rho_n=O(n^{-2})\). For a constant \(C_0\), put
+\(\alpha_n=a-C_0/n\). Uniformly for \(d\ge1\) and all large \(n\),
+\begin{equation}\label{expansion}
+ h(d)=c_n\rho_n^{-d}+O(n^{-1}e^{-\alpha_n d/n}),
+ \qquad c_n=\frac1{\rho_n A_n'(\rho_n)}\sim \frac2n .
+\end{equation}
+There is also a root \(r_n\) with
+\(n\log r_n=-\zeta+O(1/n)\), using the logarithm near one.
+\end{lemma}
+\begin{proof}
+The three paragraphs find the roots of a limiting equation, transfer
+them to \(A_n\), and read off \(h(d)\) from a contour integral.
+
+On compact subsets of the complex plane,
+\(A_n(e^{w/n})=G(w)+O(n^{-1})\), where
+\(G(w)=\int_0^1 e^{wt}\,dt\), by the Riemann sum estimate.
+The derivatives converge there as well. The roots of \(G(w)=1\)
+are zero and the nonzero solutions of \(e^w=1+w\).
+They are simple since \(G'(0)=1/2\) and \(G'(w)=1\) at each
+nonzero root. For \(\operatorname{Re}w\le0\), equality
+\(G(w)=1\) requires \(e^{wt}=1\) throughout \([0,1]\), hence
+\(w=0\). For real \(w>0\) the integral exceeds one. For \(w=p+iq\), \(q>0\),
+one has \(e^p\sin q=q\), \(e^p\cos q=1+p\). Thus
+\[
+ q\cot q-1-\log(q/\sin q)=0,\qquad
+ 2\pi j<q<2\pi j+\pi/2,\quad j\ge1.
+\]
+The first quadrant near zero is excluded by \(q\cot q<1\).
+On each indicated interval the left side decreases from positive
+infinity to a negative value, with derivative
+\(-((q\cot q-1)^2+q^2)/q\). The real part increases with these roots'
+imaginary parts since \(e^{2p}-(1+p)^2=q^2\) and the left side
+increases on \(p>0\). Thus the first conjugate pair has real part
+\(a\), giving also the uniqueness in Theorem~\ref{main}.
+
+Fix \(L\) strictly between \(a\) and the next real part.
+For \(|z|\le e^{L/n}\), the geometric sum gives
+\(|A_n(z)|\le C_L/(n|1-z|)\) when \(z\ne1\).
+Thus \(|A_n(z)|\ge1/2\) in this disk forces \(|1-z|=O_L(1/n)\),
+so \(w=n\log z\) is bounded. The compact convergence and
+Rouch\'e's theorem on small circles around the three simple roots
+give exactly three roots in the disk for all large \(n\). Their
+\(w\)-coordinates differ from the limiting roots by \(O(1/n)\)
+by simplicity. The real root is greater than one in the \(z\)-plane
+since \(A_n(1)<1\) and \(A_n\) increases on the positive axis.
+On the boundary circle \(|1-A_n(z)|\) is bounded away from zero,
+by the same compactness argument and the choice of \(L\).
+
+Use \(1/(1-A_n)=1+A_n+A_n^2/(1-A_n)\). Enlarge the coefficient
+contour of the last term to \(|z|=e^{L/n}\). The three pole
+contributions to the coefficient of degree \(d\) are
+\(r^{-d}/(r A_n'(r))\) for the three roots \(r\).
+The outer integral is \(O(n^{-1}e^{-Ld/n})\), because the circular
+mean of \(|A_n|^2\) is \(n^{-2}\sum_{l=1}^{n-1} e^{2Ll/n}=O(n^{-1})\).
+The two nonreal terms satisfy the error bound in \eqref{expansion}
+by the root estimates and derivative convergence. For \(d\ge1\)
+the polynomial part contributes at most \(n^{-1}\mathbf1_{d<n}\),
+also within that bound.
+\end{proof}
+
+The next lemma treats the forbidden times as a perturbation of the
+unrestricted path, sweep by sweep.
+
+\begin{lemma}\label{holes}
+Assume \(s\asymp\log n\), and let \(F\subseteq[T]\) satisfy
+\begin{equation}\label{holebound}
+ |F\cap I_j|\le 100n/(B+j)\qquad(1\le j\le s).
+\end{equation}
+For large enough fixed \(B\) there are absolute \(C,M\) such that
+for all allowed starts \(x,y\in[n]\setminus F\) and targets \(u,v\in I_s\setminus F\),
+\begin{align}
+ H_F(x,u)&\ge c n^{-1}(1+s)^{-M},\label{mass}\\
+ |H_F(x,u)H_F(y,v)-H_F(x,v)H_F(y,u)|
+ &\le C n^{-2}(1+s)^M e^{-as}.\label{minor}
+\end{align}
+\end{lemma}
+\begin{proof}
+\emph{The sweep matrix.}
+Use residual deadlines \(1,\ldots,n\) at sweep boundaries.
+The one-sweep matrix \(K\) of a single unrestricted path is defined
+as follows. Process each due deadline, jump with mass \(1/n\) for each delay
+in \([n-1]\), and record the first deadline beyond the sweep relative
+to its end. The matrix is substochastic because the missing delay
+has mass \(1/n\). On functions we use the supremum norm, so the
+matrix norm is the maximum absolute row sum.
+For \(l\ge3\), a path from \(i\) to residual time \(j\) after
+\(l\) sweeps makes its last jump from a time \(q\) giving
+\[
+ K^l(i,j)=\frac1n\sum_{q=(l-1)n+j+1}^{ln}h(q-i).
+\]
+The empty sum for \(j=n\) is zero. Every argument \(q-i\) here
+is positive. By \eqref{expansion}, this matrix is a rank-at-most-one
+matrix plus an error of norm at most \(C e^{-\alpha_n l}\).
+Indeed the main term factors as \(\rho_n^i\) times a function of
+\(j\), and the entry errors are at most \(C n^{-1} e^{-\alpha_n l}\).
+Here \((q-i)/n\ge l-2\), so the shift in the exponential
+costs a bounded factor. The main matrix has uniformly bounded norm,
+since \(K^l\) does.
+
+\emph{Its tensor square on antisymmetric functions.}
+For matrices \(D,E\), the tensor product has entries
+\((D\otimes E)((i,j),(u,v))=D(i,u)E(j,v)\).
+Let \(A\) be \(K\otimes K\) acting on antisymmetric functions
+\(f(i,j)=-f(j,i)\). The tensor square of the main matrix annihilates
+these functions. Expanding \(K^l\otimes K^l\) and increasing the
+constant to cover \(l=0,1,2\) gives
+\begin{equation}\label{power}
+ \|A^l\|\le C e^{-\alpha_n l}\qquad(l\ge0).
+\end{equation}
+
+\emph{Forbidden times in one sweep.}
+In sweep \(j\) let \(K_j\) kill any jump whose landing time lies in
+\(F\), even when it lands beyond the current sweep. The incoming
+deadline itself is not checked again. This convention defines all
+rows, including unused rows for forbidden incoming times.
+Write \(\delta_j=1/(B+j)\). Uniformly for \(1\le j\le s-3\),
+\begin{equation}\label{perturb}
+ \|K_j-K\|\le C\delta_j,
+ \qquad K_j\mathbf1\ge (1-C\delta_j)\mathbf1.
+\end{equation}
+In fact a newly reached time lies in the current or next sweep,
+and each specified positive displacement has total hitting mass
+at most \(C/n\) by \eqref{expansion}. Sum this over forbidden
+landings in the two sweeps. The missing delay costs at most
+\(C/n\) per sweep since the total mass of visits is at most
+\(1+\sum_{d=1}^{n-1}h(d)\le C\). These bounds hold for every
+incoming deadline. In particular \(B\) can be chosen so that all
+row lower bounds are at least \(1/2\).
+
+\emph{All sweeps but the last three.}
+Put \(A_j=(K_j\otimes K_j)|_{\rm antisym}\). Then
+\(\|A_j-A\|\le C\delta_j\). For \(k=s-3\), expansion at the
+subset of indices using \(A_j-A\) yields
+\begin{equation}\label{inhom}
+ \|A_1\cdots A_k\|
+ \le C e^{-\alpha_n k}\prod_{j=1}^k(1+C\delta_j)
+ \le C e^{-as}(1+s)^M .
+\end{equation}
+Indeed a term with \(r\) perturbations has \(r+1\) runs of ordinary
+powers of total length \(k-r\), to which \eqref{power} applies.
+Both \(e^{\alpha_n r}\) and the constants per run are absorbed
+in the product. Here \(s/n=o(1)\) and \(\sum_j\delta_j=O(\log(1+s))\).
+
+\emph{The last three sweeps.}
+At the cut \(kn\), let \(g_u(i)\) sum paths from \(kn+i\) to \(u\)
+that avoid \(F\) after their starting point, imposing no condition
+on that point. Then
+\[
+ H_F(x,u)=(K_1\cdots K_k g_u)(x),\qquad
+ c/n\le g_u(i)\le C/n .
+\]
+For the bounds, the displacement \(d=u-kn-i\) lies between \(n\)
+and \(3n\). The upper bound follows from \eqref{expansion}.
+Without forbidden times the lower bound follows by taking the first
+five of six jumps within \(n/100\) of \(d/6\). Each has at least
+\(c n\) integer choices and the required sixth jump is in \([n-1]\)
+for large \(n\). Each strictly intermediate forbidden vertex removes
+at most \(C^2/n^2\) in mass by splitting the path there.
+The last three sweeps contain at most \(300n/B\) forbidden times.
+Choosing \(B\) large preserves a positive lower bound of order
+\(1/n\), since the target is allowed.
+
+\emph{Conclusion.}
+Multiplying the row lower bounds in \eqref{perturb} now proves
+\eqref{mass}, using \(\log(1-z)\ge-2z\) for \(0\le z\le1/2\).
+Applying \eqref{inhom} to
+\(g_u\otimes g_v-g_v\otimes g_u\), whose norm is at most
+\(2C^2/n^2\), proves \eqref{minor}.
+\end{proof}
+
+\begin{lemma}\label{bias}
+Under \eqref{holebound}, for distinct starts and distinct targets
+as above, the swap bias satisfies
+\[
+ \frac{|D-D'|}{D+D'}\le \eta_s,
+ \qquad \eta_s=C(1+s)^M e^{-as},
+\]
+with possibly larger constants, for all sufficiently large \(n\).
+\end{lemma}
+\begin{proof}
+We first bound \(D\) from below, by showing that intersecting pairs
+carry little weight.
+In the product \(H_F(x,u)H_F(y,v)\) the weight of intersecting pairs
+is at most
+\[
+ \sum_z H_F(x,z)H_F(z,u)H_F(y,z)H_F(z,v),
+\]
+where only common possible vertices are included. Away from the four
+endpoints the terms are \(O(n^{-4})\), by \eqref{expansion} and
+positivity. At an endpoint at most one displacement is zero, so
+those terms are \(O(n^{-3})\). The sum is \(O((1+s)n^{-3})\).
+This is \(o(n^{-2}(1+s)^{-2M})\) for every fixed \(M\) since
+\(s=O(\log n)\). Hence \eqref{mass} gives a lower bound
+\(c n^{-2}(1+s)^{-2M}\) for \(D\) with the exponent of
+Lemma~\ref{holes}. Equations \eqref{switch} and \eqref{minor}
+give the conclusion.
+\end{proof}
+
+\section{From swaps to the full deck}\label{full}
+
+A law on permutations is close to uniform if every transposition of
+two positions changes it little. Lemma~\ref{permutation} makes this
+precise, and the swap bias then bounds the change.
+
+For a probability mass function \(p\) on permutations of \(m\) objects
+and a transposition \(\tau_{ij}\) of positions, put
+\[
+ H_{ij}^2(p)=\sum_\sigma
+  \big(\sqrt{p(\sigma)}-\sqrt{p(\sigma\tau_{ij})}\big)^2.
+\]
+\begin{lemma}\label{permutation}
+For uniform \(U\) on these permutations,
+\[
+ \|p-U\|_{\TV}^2
+ \le \sum_{i=1}^{m-1}\frac{1}{2(m-i+1)}
+             \sum_{j=i+1}^m H_{ij}^2(p).
+\]
+\end{lemma}
+\begin{proof}
+Put \(f=\sqrt{p/U}\). Factoring \(|f^2-1|\) and using Cauchy--Schwarz
+gives \(\|p-U\|_{\TV}^2\le 1-(\E_U f)^2=\Var_U f\).
+We bound this variance one entry at a time.
+Reveal the entries in order under \(U\) and sum the squared martingale
+increments of the conditional means of \(f\). Given the first \(i-1\)
+entries, write \(g(a)\) for the mean given that the next entry is
+\(a\). The conditional variance of this mean is
+\(\tfrac12\E(g(a)-g(b))^2\) for independent uniform remaining
+entries \(a,b\). Complete the permutation uniformly given \(a\)
+and exchange position \(i\) with the location of \(b\), doing
+nothing if \(a=b\). For fixed \(a,b\) this is a bijection to the
+completions given \(b\). Jensen's inequality bounds the squared
+difference of the means by the mean squared difference of \(f\).
+Averaging over \(b\) chooses each position from \(i\) through \(m\)
+with probability \(1/(m-i+1)\). Averaging over the revealed entries
+and summing proves the formula, also for \(m\le1\) by empty sums.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+For fixed \(Z\), order the survivors in word order and the
+final edges by tail, giving a permutation of size \(m\le n\).
+For a fixed pair \(i,j\), further condition as in \eqref{switch}.
+In this finer conditioning the two permutations interchanged by
+\(\tau_{ij}\) have probabilities \(p_1,p_2\) summing to one,
+including a possible zero. The squared distance in the lemma is
+\[
+ 2(\sqrt{p_1}-\sqrt{p_2})^2\le 2(p_1-p_2)^2.
+\]
+This is at most \(2\eta_s^2\) if the set \(F\) of forbidden times obeys
+\eqref{holebound}, and at most 2 in all cases.
+Squared Hellinger distance is jointly convex, since for two
+nonnegative lists Cauchy--Schwarz bounds the sum of their geometric
+means by the geometric mean of their sums. Apply convexity to the
+mixture of these conditional laws and their images under the same
+transposition.
+
+Let \(G\) be the simultaneous sparse visit event in Lemma~\ref{sparse}.
+Failure of \eqref{holebound} for the revealed paths implies \(G^c\)
+whatever the two unrevealed paths do. Therefore
+\[
+ H_{ij}^2(p_Z)\le 2\eta_s^2+2\Prob(G^c\mid Z).
+\]
+The two path sums here range over all histories of the free pair.
+In particular the estimate survives averaging over the conditioning,
+even for data \(Z\) with a large conditional failure probability.
+Lemma~\ref{permutation}, \eqref{tv} and Jensen's inequality imply
+\begin{equation}\label{final}
+ d_n((B+s)n)^2\le n(\eta_s^2+p_n).
+\end{equation}
+Take \(s=\lfloor (\log n)/(2a)+C_*\log\log n\rfloor-B\).
+Then \(n\eta_s^2=O((\log n)^{2M-2a C_*})\), which tends to zero
+for \(C_*>M/a\), and \(np_n=o(1)\). Monotonicity gives the claimed
+upper bound.
+\end{proof}
+
+\section{The lower bound}\label{lower}
+
+The lower bound uses one observable on the relative order of pairs of
+cards, an eigenfunction of the shuffle after a relabeling. From a
+suitable starting deck its mean at time \(\lfloor t_n-wn\rfloor\) is
+large compared with its standard deviation.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+\emph{The eigenfunction.}
+After each update relabel \(1\) as \(n\) and \(i>1\) as \(i-1\),
+so that label 1 is always updated. This changes the original process
+by a deterministic permutation of labels and preserves its distance
+to uniform. Write \(P\) for the resulting operator on observables.
+Put \(S_{ij}=1\) if \(i\) precedes \(j\), \(S_{ij}=-1\) if it
+follows \(j\), and \(S_{ii}=0\). Define a linear map \(L_n\)
+on the standard basis of \(\mathbb C^n\) by
+\[
+ L_n e_i=e_{i+1}\quad(i<n),\qquad
+ L_n e_n=\frac1n\sum_{j=2}^n e_j .
+\]
+For vectors \(v,w\) define the observable
+\(F(v,w)=\sum_{i<j}(v_iw_j-v_jw_i)S_{ij}\).
+Then \(P F(v,w)=F(L_n v,L_n w)\). Indeed the relabeling
+pulls a pair back by incrementing both indices cyclically.
+Averaging \(S_{1k}\) over the reinsertion slots gives
+\(n^{-1}\sum_{j=2}^n S_{jk}\), by counting the slots on each side of
+\(k\). This proves the assertion on basis pairs and hence by
+bilinearity.
+
+For a root \(r\) of \(A_n(r)=1\), the vector
+\(v_i(r)=n^{-1}\sum_{l=1}^{i-1}r^l\) has last coordinate one
+and satisfies \(L_n v(r)=r^{-1}v(r)\) by direct substitution.
+Take \(v=v(\rho_n)\) and \(w'=v(r_n)\) with the roots of
+Lemma~\ref{renewal}. Thus \(F=F(v,w')\) has eigenvalue
+\(\lambda=(\rho_n r_n)^{-1}\) with
+\(|\lambda|=\exp(-a/n+O(n^{-2}))\).
+Writing \(x_i=(i-1)/n\), uniformly in \(i\) one has
+\[
+ v_i=x_i+O(n^{-1}),\qquad
+ w'_i=\phi(x_i)+O(n^{-1}),\qquad
+ \phi(x)=\int_0^x e^{-\zeta y}\,dy .
+\]
+These are Riemann sums with the exponents of Lemma~\ref{renewal}.
+
+\emph{A starting deck with a large value.}
+The function \(\operatorname{Re}\phi(x)/x\) is nonconstant, since
+near zero it is \(1+ax/2+O(x^2)\). Choose two disjoint closed
+intervals of positive length inside \((0,1)\) on which its ranges
+are separated. For large \(n\) the finite ratios
+\(\operatorname{Re}w'_i/v_i\) on these intervals are also separated
+and \(v_i\) is bounded below there. Since \(\rho_n>0\), every
+\(v_i\) with \(i\ge2\) is positive. Order these labels by
+increasing ratio, placing label 1 anywhere, since both first
+coordinates vanish. All real pair contributions are nonnegative,
+and the pairs across the two intervals have contributions bounded
+below by a positive constant. Thus this deck has \(|F|\ge c n^2\).
+
+\emph{Variance and conclusion.}
+All pair coefficients are bounded. Two outcomes of one move from
+a fixed deck differ in comparisons involving only the updated card
+after relabeling, so the diameter of the possible values of \(F\)
+is \(O(n)\). With complex variance defined by squared modulus,
+the conditional variance is \(O(n^2)\). The variance recursion
+\(V_{t+1}\le C n^2+|\lambda|^2 V_t\) gives \(V_t=O(n^3)\)
+from a deterministic start and also under stationarity, since
+\(1-|\lambda|^2\asymp1/n\). Under uniformity the mean is zero.
+At time \(\lfloor t_n-wn\rfloor\), for fixed \(w>0\) and all
+sufficiently large \(n\), the chosen start gives a mean of modulus
+at least \(c n^{3/2}e^{aw}\). The ball around this mean of radius
+half its modulus separates the laws with total error at most
+\(C e^{-2aw}\) by Chebyshev's inequality. This proves the lower
+bound. The mixing-time assertion follows from the two bounds and
+monotonicity.
+\end{proof}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{A window of order \(n\).} The upper bound in
+Theorem~\ref{main} carries the error \(C_*n\log\log n\). It comes from
+the polynomial factor \((1+s)^{M}\) in Lemma~\ref{holes}, which is
+paid at \(s\asymp\log n\) sweeps and forces \(C_*>M/a\) in the last
+step of the proof. Is the window of order \(n\), as for the
+cyclic-to-random transposition shuffle? This needs bounds on the
+determinants of renewal probabilities without the polynomial loss in
+the number of sweeps.
+
+\item \emph{The limit profile.} Determine the limit of
+\(d_n(t_n+wn)\) as a function of \(w\), if the window is of order
+\(n\). The lower bound uses only the first two moments of one
+eigenfunction on pair orders, and the upper bound passes through a
+variance inequality on permutations, so neither identifies the shape.
+
+\item \emph{Relabeling.} Jonasson studies the variant in which the
+cards are relabeled after each sweep \cite{Jonasson}. Does that chain
+have cutoff, and at what time? The paths of update times used here
+rely on each label being visited once per sweep in a fixed order.
+
+\item \emph{Several cards per step.} If at each step the next \(k\)
+labels in cyclic order are removed and reinserted, is there cutoff,
+and how does its location depend on \(k\)? The renewal equation behind \(a\) changes
+when several deadlines fall at the same step.
+
+\item \emph{Separation distance.} The argument controls total
+variation through a variance inequality, which gives no pointwise
+lower bound on the deck law. Is there cutoff in separation distance,
+and at the same time?
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak cutoff-for-card-cyclic-random-insertion}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), working within the author's Math Brain project~\cite{brain}. Their roles are set out in the declaration below.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which Question~6(c) of Chapter~26 of Levin and Peres~\cite{LP} was taken, and directed the work of the agents. Results known before this work are those of Morris, Ning and Peres~\cite{MNP}, Pinsky~\cite{Pinsky}, Jonasson~\cite{Jonasson}, Bernstein and Nestoridi~\cite{BN} and the author's earlier paper on the lower bound~\cite{Shmalo}, as cited; the upper bound in Theorem~\ref{main}, and with it the cutoff, is new. The agents worked within the Math Brain project~\cite{brain}. An OpenAI Codex agent developed the proof and wrote the paper. A second Codex agent, working independently as a referee, read the full proof. Claude (Anthropic) checked the argument and verified numerically, on the full chain for small decks, that the eigenvalue used in the lower bound is the nontrivial eigenvalue of largest modulus. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility. Claude (Anthropic, Fable) rewrote the exposition.
+
+\begin{thebibliography}{9}
+\bibitem{LP} D.~A. Levin and Y.~Peres.
+\emph{Markov Chains and Mixing Times}, second edition, 2017.
+\url{https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf}
+\bibitem{MNP} B. Morris, W. Ning, and Y. Peres.
+Mixing time of the card-cyclic-to-random shuffle.
+\emph{Annals of Applied Probability} 24 (2014), 1835--1849.
+\url{https://arxiv.org/abs/1207.3406}
+\bibitem{BN} M. Bernstein and E. Nestoridi.
+Cutoff for random to random card shuffle.
+\url{https://arxiv.org/abs/1703.06210}, 2017.
+\bibitem{Jonasson} J. Jonasson.
+Card-cyclic-to-random shuffling with relabeling.
+\url{https://arxiv.org/abs/1501.05485}, 2015.
+\bibitem{Pinsky} R. G. Pinsky.
+Probabilistic and combinatorial aspects of the card-cyclic to random
+insertion shuffle. \url{https://arxiv.org/abs/1105.3618}, 2011.
+\bibitem{Shmalo} Y. Shmalo.
+An improved lower bound for the card-cyclic-to-random shuffle.
+Preprint, 2026. \href{https://doi.org/10.5281/zenodo.24291928}{doi:10.5281/zenodo.24291928}.
+\bibitem{brain} Y.~Shmalo, \emph{Math Brain, shared, auditable memory for multi-agent mathematical research}, preprint (2026), \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}.
+\end{thebibliography}
+
+\clearpage
+\section*{Symbols}
+\noindent\begin{tabular}{@{}p{.31\linewidth}p{.63\linewidth}@{}}
+\(n,[n],u_n\) & deck size, labels and uniform law \\
+\(d_n,t_{\rm mix}^{(n)},t_n\) & worst total variation, mixing time and cutoff location \\
+\(\zeta=-a+ib,C_*\) & first nonreal root in the upper half-plane and upper time correction constant \\
+\(W_t,\Lambda(w)\) & retained word and uniform extension law \\
+\(B,s,T,I_j\) & initial sweeps, additional sweeps, their step count and the \(j\)th additional sweep \\
+\(J,J_0,m_h,K_l\) & sampled label, jump count, live count before a death and length threshold after \(l\) sweeps \\
+\(G,p_n\) & simultaneous sparse visit event and its failure probability \\
+\(Z,\sigma,p_Z,U_Z\) & assignment data, bijection, its conditional law and uniform law \\
+\(x,y,u,v,F\) & starts, terminal tails and forbidden times in the two-path comparison \\
+\(H_F,D_F,D,D'\) & single and disjoint pair path weights and the two possible pairings \\
+\(h,A_n,\rho_n,r_n\) & unrestricted hitting mass, jump polynomial and two selected roots \\
+\(G(w),L,\alpha_n,c_n\) & limiting jump transform, contour exponent, decay exponent and leading coefficient \\
+\(K,K_j,A,A_j\) & sweep matrices and their tensor squares on antisymmetric functions \\
+\(g_u,\eta_s,H_{ij}^2\) & suffix weight, swap bias bound and squared Hellinger difference \\
+\(P,L_n,S_{ij},F(v,w)\) & relabeled shuffle operator, auxiliary matrix, pair sign and pair observable \\
+\end{tabular}
+\end{document}
